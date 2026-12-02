@@ -36,4 +36,23 @@ namespace greenhouse {
 		}
 	}
 
+	const BaseSensor* Greenhouse::FindSensor(std::string_view name) const {
+		for (const auto& sensor : m_sensors) {
+			if (sensor && sensor->GetName() == name) {
+				return sensor.get();
+			}
+		}
+		return nullptr;
+	}
+
+	const BaseSensor* Greenhouse::FindSensor(int inventoryNumber) const {
+		for (const auto& sensor : m_sensors) {
+			if (sensor && sensor->GetInventoryNumber() == inventoryNumber) {
+				return sensor.get();
+			}
+		}
+		return nullptr;
+	}
+
+
 } // namespace greenhouse

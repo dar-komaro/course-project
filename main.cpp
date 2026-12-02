@@ -5,101 +5,79 @@
 #include <memory>
 #include <array>
 #include <cstdlib>
+#include "rubles.hpp"
+#include "analytics.hpp"
+#include "sensor_section.hpp"
 
-// Функция работает с контрактом ICalibratable
-void PerformCalibration(greenhouse::ICalibratable& device, double offset) {
-    if (!device.IsCalibrated()) {
-        device.Calibrate(offset);
-    }
-}
-
-// Функция для проверки типа во время выполнения 
-void ServiceSensor(greenhouse::BaseSensor& sensor) {
-    std::cout << "Обслуживание: " << sensor.GetName() << " -> ";
-    if (auto* calibratable = dynamic_cast<greenhouse::ICalibratable*>(&sensor)) {
-        PerformCalibration(*calibratable, 1.5);
-    }
-    else {
-        std::cout << "калибровка не требуется (не поддерживается).\n";
-    }
-}
-
-int main (){
+int main(){
     auto sharedTariff = std::make_shared<greenhouse::Tariff>("Тариф1", 1.25);
 
-    std::cout << "\nДемонстрация интерфейса ICalibratable и dynamic_cast\n";
-    {
-        std::array<std::unique_ptr<greenhouse::BaseSensor>, 4> sensors = {
-            std::make_unique<greenhouse::TemperatureSensor>("Датчик Температуры Т-01", sharedTariff, 23.5),
-            std::make_unique<greenhouse::HumiditySensor>("Датчик Влажности В-01", sharedTariff, 60.0),
-            std::make_unique<greenhouse::LightSensor>("Датчик Освещенности О-01", sharedTariff, 4500.0),
-            std::make_unique<greenhouse::FertilizerSensor>("Датчик Удобрений У-01", sharedTariff, 50.0)
-        };
+    std::cout << "\nДемонстрация перегрузки методов\n";
+    greenhouse::Greenhouse gh("Теплица №1", sharedTariff);
 
-        for (const auto& sensor : sensors) {
-            ServiceSensor(*sensor);
-        }
+    // Передаём строку 
+    if (const auto* f = gh.FindSensor("Датчик Освещенности L1")) {
+        std::cout << "Найдено по имени: " << f->PrintInfo() << "\n";
     }
 
-    std::cout << "\nДемонстрация раннего и позднего связывания\n";
-    {
-        std::unique_ptr<greenhouse::BaseSensor> ptr =
-            std::make_unique<greenhouse::TemperatureSensor>("Датчик Т-99", sharedTariff, 25.0);
-
-        // раннее связывание (метод GetDeviceCategory не виртуальный)
-        std::cout << "Раннее связывание (GetDeviceCategory): " << ptr->GetDeviceCategory() << "\n";
-
-        // поздее связывание (метод PrintInfo виртуал)
-        std::cout << "Позднее связывание (PrintInfo):        " << ptr->PrintInfo() << "\n";
+    // Передаём число 
+    if (const auto* f2 = gh.FindSensor(2)) {
+        std::cout << "Найдено по инв. номеру: " << f2->PrintInfo() << "\n";
     }
 
-    std::cout << "\nДемонстрация конфигурирования объекта поведения\n";
+    std::cout << "\nДемонстрация перегрузки операторов и friend operator<<\n";
     {
-        greenhouse::TemperatureSensor smartSensor("Климат-Контроль А1", sharedTariff, 24.0);
+        const greenhouse::Rubles baseTariff{ 15, 50 }; // 15 руб. 50 коп. за замер
+        const greenhouse::Rubles serviceFee{ 100 };    // 100 руб. за обслуживание
 
-        // Замер в стандартном режиме (по умолчанию расход 5%)
-        smartSensor.TakeMeasurement();
+        greenhouse::Rubles total = baseTariff * 4 + serviceFee; // 4 * baseTariff работает
+        total += greenhouse::Rubles{ 0, 50 };
 
-        // меняем объект поведения на Эко-режим (теперь расход 1%)
-        smartSensor.SetStrategy(std::make_unique<greenhouse::EcoMode>());
-        smartSensor.TakeMeasurement();
+        std::cout << "Итоговая стоимость обслуживания: " << total << "\n";
+        std::cout << std::boolalpha;
+        std::cout << "Тариф меньше платы за сервис:    " << (baseTariff < serviceFee) << "\n";
+        std::cout << "Итого равно 162,50 руб.:         " << (total == greenhouse::Rubles{ 162, 50 }) << "\n";
+
+        // Проверка operator<< и operator== для иерархии датчиков
+        greenhouse::TemperatureSensor t1("Датчик А", sharedTariff, 22.0);
+        greenhouse::LightSensor l1("Датчик Б", sharedTariff, 5000.0);
+        const greenhouse::BaseSensor& baseRef1 = t1;
+        const greenhouse::BaseSensor& baseRef2 = l1;
+
+        // Выводим через ссылку на абстрактный класс — сработает виртуальный PrintInfo() реальных классов
+        std::cout << "Вывод (Темп): " << baseRef1 << "\n";
+        std::cout << "Вывод (Свет): " << baseRef2 << "\n";
+        std::cout << "baseRef1 == baseRef2 (по инв. номеру): " << (baseRef1 == baseRef2) << "\n";
     }
 
-    std::cout << "\nДемонстрация исключений\n";
+    std::cout << "\nДемонстрация шаблонной функции с концептом Numeric\n";
     {
-        greenhouse::LightSensor lightSensor("Свет-Юг", sharedTariff, 5000.0);
+        // целые числа: 3 из 4 
+        std::cout << "Активно датчиков: " << greenhouse::CalculatePercent(3, 4) << "%\n";
 
-        // Разряд батареи и восстановление 
-        try {
-            std::cout << "Запускаем серию замеров до разряда батареи...\n";
-            for (int i = 0; i < 25; ++i) { 
-                lightSensor.TakeMeasurement();
-            }
-        }
-        catch (const greenhouse::LowBatteryException& e) { 
-            std::cout << "[Перехвачено исключение] " << e.what() << "\n";
-            std::cout << " -> Действие системы: отправляем датчик на подзарядку!\n";
-            lightSensor.Recharge();
-            lightSensor.TakeMeasurement(); 
-        }
-        catch (const std::exception& e) {
-            std::cout << "[Общая ошибка] " << e.what() << "\n";
-        }
-
-        //  Ошибка калибровки и некорректная уставка
-        try {
-            std::cout << "\nПробуем откалибровать с недопустимой поправкой 500.0...\n";
-            lightSensor.Calibrate(500.0);
-        }
-        catch (const greenhouse::InvalidCalibrationException& e) { 
-            std::cout << "[Перехвачено InvalidCalibrationException] " << e.what() << "\n";
-        }
-        catch (const greenhouse::GreenhouseException& e) {
-            std::cout << "[Перехвачено GreenhouseException] " << e.what() << "\n";
-        }
-        catch (const std::exception& e) { 
-            std::cout << "[Перехвачено std::exception] " << e.what() << "\n";
-        }
+        // дробные числа: свет 4500.0 из 6000.0 лк
+        std::cout << "Уровень освещённости от цели: " << greenhouse::CalculatePercent(4500.0, 6000.0) << "%\n";
     }
 
+    std::cout << "\nДемонстрация шаблонного класса SensorSection<T>\n";
+    {
+        // Инстанцирование -специализированная секция только для температурных датчиков
+        greenhouse::SensorSection<greenhouse::TemperatureSensor> tempSection("Климат-зона А");
+        tempSection.Add(std::make_unique<greenhouse::TemperatureSensor>("Т1", sharedTariff, 23.0));
+        tempSection.Add(std::make_unique<greenhouse::TemperatureSensor>("Т2", sharedTariff, 25.5));
+
+        // Вызываем специфичный метод TemperatureSensor напрямую без dynamic_cast
+        std::cout << "Целевая температура первого датчика: " << tempSection[0].GetTargetTemperature() << " °C\n";
+        tempSection.InspectAll();
+
+        // Инстанцирование - общая секция для любых наследников BaseSensor
+        greenhouse::SensorSection<greenhouse::BaseSensor> mainSection("Главный зал");
+        mainSection.Add(std::make_unique<greenhouse::LightSensor>("Свет-Главный", sharedTariff, 5500.0));
+
+        // Вызов шаблонного метода TakeAll<TemperatureSensor>: переносим датчики из tempSection в mainSection
+        mainSection.TakeAll(tempSection);
+        std::cout << "После переноса: в главном зале = " << mainSection.Size()
+            << " датчиков, в термо-секции = " << tempSection.Size() << "\n";
+        mainSection.InspectAll();
+    }
 }
