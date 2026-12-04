@@ -49,6 +49,12 @@ namespace greenhouse {
 		[[nodiscard]] std::string GetStrategyName() const {
 			return m_strategy ? m_strategy->GetModeName() : "Нет";
 		}
+
+		// Сравнение датчиков по уникальному инвентарному номеру
+		bool operator==(const BaseSensor& other) const {
+			return m_inventoryNumber == other.m_inventoryNumber;
+		}
+
 		
 	protected:
 		int m_battery{ 100 };
@@ -61,6 +67,11 @@ namespace greenhouse {
 		}
 		[[nodiscard]] const IMeasurementStrategy& GetStrategy() const { return *m_strategy; }
 	};
+
+	// Свободный оператор вывода для всей иерархии датчиков (сочетание статического и динамического полиморфизма)
+	inline std::ostream& operator<<(std::ostream& out, const BaseSensor& sensor) {
+		return out << sensor.PrintInfo();
+	}
 
 	// 1. Датчик температуры 
 	class TemperatureSensor : public BaseSensor {

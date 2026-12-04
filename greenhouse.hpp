@@ -26,6 +26,12 @@ namespace greenhouse {
 
 		// Геттер
 		BaseSensor& GetSensor(size_t index) { return *m_sensors[index]; }
+		// Перегрузка поиск датчика по названию
+		[[nodiscard]] const BaseSensor* FindSensor(std::string_view name) const;
+
+		// Перегрузка поиск датчика по инвентарному номеру
+		[[nodiscard]] const BaseSensor* FindSensor(int inventoryNumber) const;
+
 	};
 
 } // namespace greenhouse
