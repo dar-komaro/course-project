@@ -1,5 +1,6 @@
 ﻿#include "greenhouse.hpp"
 #include <iostream>
+#include <algorithm>
 
 namespace greenhouse {
 
@@ -52,6 +53,15 @@ namespace greenhouse {
 			}
 		}
 		return nullptr;
+	}
+
+	void Greenhouse::CheckSensorsWithThisCapture() const {
+		// Захватываем [this], чтобы лямбда внутри алгоритма видела закрытые поля m_criticalBatteryThreshold и m_alertHandler
+		std::ranges::for_each(m_sensors, [this](const auto& sensor) {
+			if (sensor && sensor->GetBattery() < m_criticalBatteryThreshold) {
+				m_alertHandler(*sensor);
+			}
+			});
 	}
 
 

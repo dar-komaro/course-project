@@ -1,6 +1,8 @@
 ﻿#pragma once
 #include <concepts>
 #include <stdexcept>
+#include <span>
+#include "rubles.hpp"
 
 namespace greenhouse {
 
@@ -16,5 +18,12 @@ namespace greenhouse {
         }
         return 100.0 * static_cast<double>(part) / static_cast<double>(whole);
     }
-
+    // Функция с std::span (принимает и std::array, и std::vector, и срез)
+    [[nodiscard]] inline Rubles CalculateTotalCost(std::span<const Rubles> amounts) {
+        Rubles total{};
+        for (const Rubles amount : amounts) {
+            total += amount;
+        }
+        return total;
+    }
 } // namespace greenhouse
