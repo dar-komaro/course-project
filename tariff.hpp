@@ -1,25 +1,29 @@
 ﻿#pragma once
 
-#include <string>
-#include <string_view>
-
 namespace greenhouse {
-	class BaseSensor;
-	class Tariff {
-	private:
-		std::string m_name{ "Стандартный" };
-		double m_priceUnit{ 0.0 };
 
-	public:
-		Tariff() = default;
-		Tariff(std::string_view name, double price);
-		~Tariff() noexcept;
+    class Tariff {
+    public:
+        Tariff(double sensorPollPrice,
+            double waterPricePerLiter,
+            double electricityPricePerKwh,
+            double fertilizerPricePerKg);
 
-		[[nodiscard]] double CalculateCost(int count) const;
-		void UpdatePrice(double newPrice);
-		void PrintInfo() const;
-		void LogSensorRegistration(const BaseSensor& sensor);
-		[[nodiscard]] std::string_view GetName() const { return m_name; }
-		[[nodiscard]] double GetPriceUnit() const { return m_priceUnit; }
-	};
-}
+        [[nodiscard]] double CalculatePollCost() const noexcept;
+        [[nodiscard]] double CalculateWorkCost(double waterLiters,
+            double energyKwh,
+            double fertilizerKg) const noexcept;
+
+        [[nodiscard]] double GetSensorPollPrice() const noexcept { return m_sensorPollPrice; }
+        [[nodiscard]] double GetWaterPricePerLiter() const noexcept { return m_waterPricePerLiter; }
+        [[nodiscard]] double GetElectricityPricePerKwh() const noexcept { return m_electricityPricePerKwh; }
+        [[nodiscard]] double GetFertilizerPricePerKg() const noexcept { return m_fertilizerPricePerKg; }
+
+    private:
+        double m_sensorPollPrice;
+        double m_waterPricePerLiter;
+        double m_electricityPricePerKwh;
+        double m_fertilizerPricePerKg;
+    };
+
+} // namespace greenhouse
