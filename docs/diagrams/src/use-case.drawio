@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Страница-1" id="bwvUZSouIXhztsZ77eVh">
-    <mxGraphModel dx="1559" dy="999" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="2797" dy="1429" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -11,30 +11,30 @@
           <mxGeometry height="170" width="80" y="480" as="geometry" />
         </mxCell>
         <mxCell id="G7duJY-GE6buEwzMZgoJ-9" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;opacity=100;fillColor=none;fontSize=15;" value="Высадить культуру" vertex="1">
-          <mxGeometry height="111.13" width="170" x="140" y="100" as="geometry" />
+          <mxGeometry height="111.13" width="170" x="140" y="40" as="geometry" />
         </mxCell>
         <mxCell id="G7duJY-GE6buEwzMZgoJ-12" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;opacity=100;fillColor=none;fontSize=15;" value="Задать параметры микроклимата" vertex="1">
-          <mxGeometry height="111.13" width="170" x="140" y="251.54000000000002" as="geometry" />
+          <mxGeometry height="111.13" width="170" x="140" y="191.54000000000002" as="geometry" />
         </mxCell>
         <mxCell id="G7duJY-GE6buEwzMZgoJ-13" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;opacity=100;fillColor=none;fontSize=15;" value="Собрать урожай" vertex="1">
-          <mxGeometry height="111.13" width="170" x="140" y="416.46999999999997" as="geometry" />
+          <mxGeometry height="111.13" width="170" x="140" y="356.46999999999997" as="geometry" />
         </mxCell>
         <mxCell id="G7duJY-GE6buEwzMZgoJ-14" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;opacity=100;fillColor=none;fontSize=15;" value="Посмотреть журнал событий" vertex="1">
-          <mxGeometry height="111.13" width="170" x="140" y="582.1800000000001" as="geometry" />
+          <mxGeometry height="111.13" width="170" x="130" y="690" as="geometry" />
         </mxCell>
         <mxCell id="G7duJY-GE6buEwzMZgoJ-15" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;opacity=100;fillColor=none;fontSize=15;" value="Обслужить оборудование" vertex="1">
-          <mxGeometry height="111.13" width="170" x="140" y="746.59" as="geometry" />
+          <mxGeometry height="111.13" width="170" x="130" y="854.4100000000001" as="geometry" />
         </mxCell>
         <mxCell id="G7duJY-GE6buEwzMZgoJ-16" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;opacity=100;fillColor=none;fontSize=15;" value="Запустить принудительно работу оборудования" vertex="1">
-          <mxGeometry height="111.13" width="170" x="140" y="928.44" as="geometry" />
+          <mxGeometry height="111.13" width="170" x="130" y="1036.26" as="geometry" />
         </mxCell>
         <mxCell id="G7duJY-GE6buEwzMZgoJ-17" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;opacity=100;fillColor=none;fontSize=15;" value="Провести контроль микроклимота&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;extension points: проверка отклонений" vertex="1">
-          <mxGeometry height="135.53" width="220" x="370" y="500.00000000000006" as="geometry" />
+          <mxGeometry height="135.53" width="220" x="115" y="497.24000000000007" as="geometry" />
         </mxCell>
         <mxCell id="G7duJY-GE6buEwzMZgoJ-18" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;opacity=100;fillColor=none;fontSize=15;" value="Рассчитать затраты по тарифу" vertex="1">
-          <mxGeometry height="114.68" width="249.99" x="370" y="880" as="geometry" />
+          <mxGeometry height="114.68" width="249.99" x="390.01" y="870" as="geometry" />
         </mxCell>
-        <mxCell id="MDbdhXueZmpR_H967Qmg-5" edge="1" parent="1" source="G7duJY-GE6buEwzMZgoJ-19" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;dashed=1;">
+        <mxCell id="MDbdhXueZmpR_H967Qmg-5" edge="1" parent="1" source="G7duJY-GE6buEwzMZgoJ-19" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;dashed=1;entryX=1;entryY=0;entryDx=0;entryDy=0;" target="G7duJY-GE6buEwzMZgoJ-17">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="450.3333333333335" y="500" as="targetPoint" />
           </mxGeometry>
@@ -45,7 +45,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="G7duJY-GE6buEwzMZgoJ-19" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;opacity=100;fillColor=none;fontSize=15;" value="Зафиксировать критическое предупреждение" vertex="1">
-          <mxGeometry height="100" width="190" x="355" y="70" as="geometry" />
+          <mxGeometry height="100" width="190" x="410" y="120" as="geometry" />
         </mxCell>
         <mxCell id="G7duJY-GE6buEwzMZgoJ-37" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;curved=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endFill=0;" target="G7duJY-GE6buEwzMZgoJ-9" value="">
           <mxGeometry height="50" relative="1" width="50" x="-0.0215" as="geometry">
@@ -94,7 +94,7 @@
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="G7duJY-GE6buEwzMZgoJ-51" edge="1" parent="1" style="endArrow=classic;dashed=1;html=1;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;curved=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0;entryDx=0;entryDy=0;endFill=1;curveGeometry=1;" value="">
+        <mxCell id="G7duJY-GE6buEwzMZgoJ-51" edge="1" parent="1" source="G7duJY-GE6buEwzMZgoJ-17" style="endArrow=classic;dashed=1;html=1;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;curved=1;exitX=1;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0;entryDx=0;entryDy=0;endFill=1;curveGeometry=1;" value="">
           <mxGeometry height="50" relative="1" width="50" as="geometry">
             <Array as="points">
               <mxPoint x="350" y="740" />
@@ -109,12 +109,12 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="G7duJY-GE6buEwzMZgoJ-53" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;" value="&lt;div&gt;condition: {параметры вне нормы или кончился ресурс/заряд}&lt;/div&gt;&lt;div&gt;extension point: проверка отклонений&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="170" width="120.01" x="509.99" y="260" as="geometry" />
+          <mxGeometry height="222.76" width="139.99" x="480" y="327.24" as="geometry" />
         </mxCell>
         <mxCell id="G7duJY-GE6buEwzMZgoJ-54" edge="1" parent="1" source="G7duJY-GE6buEwzMZgoJ-53" style="endArrow=none;dashed=1;html=1;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;curved=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;" value="">
           <mxGeometry height="50" relative="1" width="50" as="geometry">
             <mxPoint x="340" y="650" as="sourcePoint" />
-            <mxPoint x="450" y="360" as="targetPoint" />
+            <mxPoint x="410" y="370" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="G7duJY-GE6buEwzMZgoJ-55" edge="1" parent="1" source="G7duJY-GE6buEwzMZgoJ-17" style="endArrow=none;dashed=1;html=1;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;curved=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="G7duJY-GE6buEwzMZgoJ-17" value="">
